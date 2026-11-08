@@ -22,6 +22,14 @@ test("muutosrivi käyttää suomenkielistä kenttää ja vaihetta", () => {
   assert.equal(muutosYlarivi("vaihe", "kaavoitus"), "Vaihe: Kaavoitus");
   assert.equal(muutosYlarivi("sahkonkaytto_twh_a", null), "Sähkönkäyttö (TWh/a): tyhjennetty");
   assert.equal(muutosYlarivi("it_teho_mw", "500"), "IT-teho (MW): 500");
+  assert.equal(
+    muutosYlarivi("hukkalampo_tila", "aie_tai_suunnitelma"),
+    "Hukkalämmön tila: Aiesopimus tai suunnitelma",
+  );
+  assert.equal(
+    muutosYlarivi("hukkalampo_tila", "toimitetaan_verkkoon"),
+    "Hukkalämmön tila: Toimitetaan verkkoon",
+  );
 });
 
 test("lähdelinkin nimi on otsikko tai verkkonimi", () => {

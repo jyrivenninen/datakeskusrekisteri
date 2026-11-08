@@ -1,9 +1,11 @@
 import { AVOIN_DATA_LISENSSI, AVOIN_DATA_VERSIO } from "@/lib/avoin-data";
 import {
   HANKE_KENTTA_NIMET,
+  HUKKALAMPO_TILA_NIMET,
   SIJAINTI_ALUE_TYYPPI_NIMET,
   VAIHE_NIMET,
   onHankeVaihe,
+  onHukkalampoTila,
 } from "@/lib/naytto";
 import type { HankeVaihe, SijaintiAlueTyyppi } from "@/lib/supabase/tietokanta";
 
@@ -46,6 +48,9 @@ export function muutosArvoTeksti(kentta: string, arvo: string): string {
   if (kentta === "vaihe" && onHankeVaihe(arvo)) return VAIHE_NIMET[arvo];
   if (kentta === "sijainti_alue_tyyppi" && arvo in SIJAINTI_ALUE_TYYPPI_NIMET) {
     return SIJAINTI_ALUE_TYYPPI_NIMET[arvo as SijaintiAlueTyyppi];
+  }
+  if (kentta === "hukkalampo_tila" && onHukkalampoTila(arvo)) {
+    return HUKKALAMPO_TILA_NIMET[arvo];
   }
   return arvo;
 }
