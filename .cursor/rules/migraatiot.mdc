@@ -1,0 +1,33 @@
+---
+description: Postgres/Supabase-migraatioiden oikeudet, RLS, versiointi ja tuotantoajo
+globs: supabase/**/*
+alwaysApply: false
+---
+
+# Migraatiot
+
+Jokainen funktio (CREATE/REPLACE/uusi allekirjoitus):
+- `REVOKE EXECUTE … FROM PUBLIC, anon, authenticated`
+- `GRANT EXECUTE` vain tarkoitetulle roolille (oletus `service_role`)
+- `anon` vain tarkoituksella julkisille (esim. `kirjaa_sivukatselu`)
+- `authenticated` vain ylläpitäjäfunktioille joilla `onko_yllapitaja()`
+- Ei koskaan `authenticated` funktioille `julkaise_*`, `kuitaa_*`, `tallenna_*`,
+  `paivita_*`, `hyvaksy*`, `kirjaa_*`, `korjaa_*`, `siirra_*`
+- Parametrimuutos → `DROP` vanha allekirjoitus + `NOTIFY pgrst, 'reload schema'`
+
+Uusi taulu: `ENABLE ROW LEVEL SECURITY`; `REVOKE ALL FROM PUBLIC, anon,
+authenticated`; eksplisiittiset GRANT:it ja policyt (DEFAULT PRIVILEGES ei anna
+kirjoitusta). Näkymät: `WITH (security_invoker = true)` + `GRANT SELECT`.
+
+DO-testi (`RAISE EXCEPTION 'TESTI_OK: …'`): `has_function_privilege` /
+`has_table_privilege`; odottamaton oikeus → pysähdy. Ennen/jälkeen tuotantoajoa:
+auditoi PUBLIC/anon/authenticated EXECUTE ja taulujen kirjoitusoikeudet.
+
+Versio = yksilöllinen järjestysnumero > suurin repo-/etäversio. Ei käsin
+`schema_migrations`-muokkausta. **Älä aja** `db push` / `db reset` ennen kuin
+repo- ja etähistoria täsmäävät. Luonnokset ja DO-testit →
+`supabase/luonnokset/` (ei `migrations/`). Tuotantokirjoitus vain luvalla;
+reversible DO (`TESTI_OK`) ok kuivana jos master sallii.
+
+Uusi `kentta_lahteet`-rivi faktakenttään: epätyhjä `lainaus` (johdetut kentät
+poikkeuksena jos erikseen sallittu).

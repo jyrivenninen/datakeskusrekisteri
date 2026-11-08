@@ -1,0 +1,27 @@
+---
+description: Julkinen UI — saavutettavuus, cache, merkintätekstit, aikavyöhyke
+globs: app/**/*,components/**/*,lib/**/*
+alwaysApply: false
+---
+
+# Julkinen UI
+
+- Perustoiminnot ilman JS:ää (hankelistaus/-sivut palvelinrenderöityinä).
+- Semanttinen HTML, kontrastit, näppäimistö. Julkaistu tieto myös JSON/CSV.
+- `export const revalidate` (tyypillisesti 60 s; kunnat/JSON/RSS/CSV/data 300 s),
+  ei `noStore()`. Julkiset haut: evästeetön `luoJulkinenAsiakas()`.
+- Ylläpitäjän julkaisu/hyväksyntä/tyhjennys/kuittaus → `revalidatePath` /
+  `revalidateJulkinenSisalto`.
+- Päivämäärät palvelimella `Europe/Helsinki` (ei selaimen kelloa). Julkiseen
+  dataan ei nopeasti vanhenevia laskettuja kenttiä («päiviä jäljellä»);
+  lähdekentät kuten `paattyy_pvm` riittävät.
+
+## Merkintätekstit (DB-enumit eivät muutu)
+
+- `merkitty=ihmisen_vahvistama` ilman `kuittaustapa` → «Ylläpitäjän hyväksymä»
+- `kuittaustapa=yksittain` → «Lähde tarkistettu»
+- `kuittaustapa=era` → «Lähde tarkistettu (erä)»
+- Avoin data: `kentat_ihmisen_vahvistama` = merkitty;
+  `kentat_lahde_tarkistettu` = kuittaustapa asetettu
+- Vihreä valo (`kentanTila`) = `ihmisen_vahvistama` + viranomaistyyppi
+  (`paatos|viranomaisasiakirja|rekisteri`); kuittaustapa ei vielä vaikuta

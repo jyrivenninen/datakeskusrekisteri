@@ -1,0 +1,10 @@
+# Älä indeksoi agenttien ajotulosteita / diffejää kontekstiin (tokenit + melu)
+agents/data/
+supabase/luonnokset/_diffit/
+supabase/luonnokset/tuotanto-ajetut/
+
+# Build-artefaktit
+.next/
+out/
+coverage/
+*.tsbuildinfo

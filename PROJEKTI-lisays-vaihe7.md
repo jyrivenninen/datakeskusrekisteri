@@ -1,7 +1,7 @@
 # Lisäys PROJEKTI.md:hen — Vaihe 7 tarkennettuna
 
-> **Cursor: tämä korvaa PROJEKTI.md:n luvun 4 (Agenttiperiaate) ja
-> vaiheen 7 toteutusjärjestyksessä. Muut luvut pysyvät voimassa.**
+> **Cursor: korvaa PROJEKTI.md:n luvun 4 ja vaiheen 7.** Lue vain kun työ
+> koskee agentteja / koodipohjaisia tarkistuksia — ei etukäteen kokonaan.
 
 ---
 

@@ -1,7 +1,7 @@
 # Korvaava luku 7A.5 — Rakenteiset viranomaisrajapinnat
 
-> **Cursor: tämä korvaa PROJEKTI-lisays-vaihe7.md:n luvun 7A.5
-> kokonaisuudessaan. Muut luvut pysyvät ennallaan.**
+> **Cursor: korvaa vaihe7-lisäyksen luvun 7A.5.** Lue vain kun toteutat tai
+> debugaat viranomaisrajapinnan sovitinta — älä lataa kokonaan etukäteen.
 
 Sijainti: `/agents/lahteet/`
 

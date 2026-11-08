@@ -1,0 +1,36 @@
+---
+description: Agenttiskriptit — mallikutsut, kysymyksenasettelu, RPC-julkaisu, rajapinnat
+globs: agents/**/*,scripts/**/*
+alwaysApply: false
+---
+
+# Agentit
+
+Yksityiskohdat: `PROJEKTI-lisays-agentti-julkaisu.md`, `PROJEKTI-lisays-vaihe7.md`,
+`PROJEKTI-lisays-7A5-rajapinnat.md` — lue vain tarvittava osio.
+
+## Kysymyksenasettelu
+
+Todennettava kysymys + lähdekohta tai `ei_loydy`. Ei avointa arvausta.
+Esim. oikein: «Löytyykö dokumentista generaattorien lkm? Jos löytyy: luku,
+sivu, lainaus. Muuten `ei_loydy`.» Väärin: «Montako generaattoria?»
+
+## Ei mallia siihen mikä hoituu koodilla
+
+SQL / HTTP / merkkijonovertailu → koodi, ei kielimallia. Malli vain
+luonnollisen kielen dokumentteihin. Ristiriita, linkit, muutos, vanhentuminen =
+koodia. Viranomaisrajapinta ennen mallia; osoitteita ei oleteta muistista —
+hae ajantasainen osoite/versio/ehdot, tai kysy. Lähde-URL = pysyvä viittaus
+tietueeseen, ei rajapinnan juurta.
+
+## Mallikutsut
+
+Kaikki kutsut `/agents/malli.ts` kautta. Ei suoraa SDK-kutsua agentista.
+Kutsu → `mallikutsut`-taulu. Päiväkohtainen kutsukatto pakollinen.
+
+## Kirjoitus
+
+Julkaistuihin tauluihin vain sallittu RPC. Teknisiin lokeihin
+(`lahdeajot`, `dokumentti_tiivisteet`, `rajapinta_tiivisteet`, `mallikutsut`,
+`muutosehdotukset`) suora kirjoitus ok jos GRANT sallii. Tarkista aina virhe.
+Ei poistoa.

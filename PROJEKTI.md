@@ -1,7 +1,8 @@
 # Datakeskushankkeiden kansallinen rekisteri
 
-> **Cursor: lue tämä tiedosto kokonaan ennen ensimmäistä tehtävää.**
-> Tämä on projektin toimeksianto. `.cursor/rules/` sisältää sitovat säännöt.
+> **Cursor: tämä on toimeksianto — hae vain tehtävään liittyvä osio, älä lue
+> tiedostoa kokonaan etukäteen.** Sitovat säännöt: `.cursor/rules/`
+> (`ydin.mdc` aina; migraatiot/agentit/UI globilla).
 
 ---
 
@@ -259,7 +260,7 @@ menevät suoraan `.env.local`-tiedostoon tai Vercelin asetuksiin.
 
 ### Migraatio-oikeudet
 
-Sitova yksityiskohta: `.cursor/rules/datakeskusrekisteri.mdc` §10
+Sitova yksityiskohta: `.cursor/rules/migraatiot.mdc`
 (eksplisiittinen REVOKE/GRANT, DROP vanhalle allekirjoitukselle, RLS,
 security_invoker, DO-katalogitesti, yksilöllinen versio, ei avaimia).
 

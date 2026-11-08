@@ -1,8 +1,8 @@
 # Lisäys PROJEKTI.md:hen — Agentin automaattijulkaisu
 
-> **Cursor: tämä täydentää PROJEKTI.md:n luvut 3 ja 4.**
-> Korvaa aiemman periaatteen «agentti ei koskaan julkaise» osittain.
-> Cursor-säännöt viittaavat tähän tiedostoon.
+> **Cursor: täydentää PROJEKTI.md:n luvut 3–4.** Lue vain kun tehtävä koskee
+> agenttijulkaisua / luottamustasoja. Yhteenveto myös `.cursor/rules/ydin.mdc`
+> ja `agentit.mdc`.
 
 ---
 
