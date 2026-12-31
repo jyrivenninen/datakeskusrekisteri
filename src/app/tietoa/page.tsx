@@ -92,6 +92,16 @@ export default async function TietoaPalvelustaSivu() {
             aina false: huomautus on rekisterin oma tulkinta, ei viranomaislähde.
           </p>
           <p>
+            Hankkeen teho, IT-teho ja vuotuinen sähkönkäyttö ovat eri tietoja.
+            Vuosikulutusta ei voi päätellä pelkästä nimellistehosta, koska se
+            riippuu myös keskimääräisestä kuormasta ja PUE-luvusta (koko
+            laitoksen sähkönkäyttö jaettuna IT-laitteiden sähkönkäytöllä).
+            Laskuesimerkki: jos IT-kuorma on keskimäärin 800 kW ja PUE 1,2,
+            laitos käyttää vuodessa 800 kW × 8 760 h × 1,2 ≈ 8 410 MWh. Jos PUE
+            on 1,3, käyttö on noin 9 110 MWh eli noin 700 MWh enemmän. Esimerkin
+            luvut eivät koske mitään rekisterin hanketta.
+          </p>
+          <p>
             Ilmoitus lomakkeella tai agentin ehdottama havainto ei siirry
             rekisteriin ennen kuin ylläpitäjä on hyväksynyt sen.
           </p>
